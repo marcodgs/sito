@@ -354,7 +354,7 @@
             <small>Anteprima della selezione · concept illustrativo</small>
             <!-- PULSANTE DOWNLOAD: genera un file .txt riepilogativo, non un PDF. -->
             <div style="text-align: center">
-              <button class="btn" id="download" type="button">Scarica l'anteprima del menu ↓</button>
+              <button class="btn" id="download" type="button">Scarica la scheda↓</button>
             </div>
           </div>
         </div>
@@ -477,10 +477,18 @@
 
     /* AGGIORNA L'ANTEPRIMA: collega le scelte del configuratore al menu visualizzato. */
     function preview() {
-      document.getElementById('m-style').textContent = 'Acqua ' + s.style.toLowerCase();
-      document.getElementById('m-format').textContent = s.format;
-      document.getElementById('m-temp').textContent = 'Servizio ' + document.getElementById('temperature').value.toLowerCase();
-      document.getElementById('m-moment').textContent = s.moment;
+      const styleRow = document.getElementById('m-style');
+      const formatRow = document.getElementById('m-format');
+      const tempRow = document.getElementById('m-temp');
+      const temperature = document.getElementById('temperature');
+      const momentRow = document.getElementById('m-moment');
+
+      if (styleRow) styleRow.textContent = 'Acqua ' + s.style.toLowerCase();
+      if (formatRow) formatRow.textContent = s.format;
+      if (tempRow && temperature) {
+        tempRow.textContent = 'Servizio ' + temperature.value.toLowerCase();
+      }
+      if (momentRow) momentRow.textContent = s.moment;
     }
 
     /* PULSANTE GENERA: aggiorna l'anteprima e porta il menu al centro dello schermo. */
@@ -490,29 +498,14 @@
     };
 
     /* CAMBIO TEMPERATURA: aggiorna subito la riga corrispondente nell'anteprima. */
-    document.getElementById('temperature').onchange = preview;
+    const temperatureSelect = document.getElementById('temperature');
+    if (temperatureSelect) temperatureSelect.onchange = preview;
 
-    /* PULSANTE SCARICA: crea un semplice file di testo .txt con il riepilogo delle scelte. */
+    /* SCARICA LA SCHEDA COMPARATIVA PDF.
+       Carica millennium_water_confronto_affiancato.pdf nella stessa cartella Netlify di questa pagina. */
     document.getElementById('download').onclick = () => {
-      preview();
-
-      const text = `SAN BENEDETTO ATELIER
-LA TUA SCHEDA DELL'ACQUA
-
-Acqua ${s.style.toLowerCase()}
-Formato: ${s.format}
-Temperatura: ${document.getElementById('temperature').value}
-Momento del menu: ${s.moment}
-
-Una scelta consapevole per ogni tavola.
-Anteprima concept illustrativa.`;
-
-      const link = document.createElement('a');
-      const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-      link.href = url;
-      link.download = 'san-benedetto-menu-acqua.txt';
-      link.click();
-      URL.revokeObjectURL(url);
+      const pdfUrl = new URL('./millenniumwater.pdf', document.baseURI).href;
+      window.location.href = pdfUrl;
     };
 
     /* MODULO CONTATTI: mostra un messaggio dimostrativo; non spedisce né salva i dati inseriti. */
