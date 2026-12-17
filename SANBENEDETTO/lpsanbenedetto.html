@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="San Benedetto Atelier — un'esperienza raffinata di abbinamento dell'acqua per il mondo dell'ospitalità.">
+  <title>San Benedetto Atelier | L'arte dei rituali</title>
+
+  <style>
+    /* PALETTE COLORI: modifica questi valori per cambiare i colori principali del sito. */
+    :root {
+      --navy: #102d4c;
+      --blue: #6495ed;
+      --ice: #dcebfA;
+      --pale: #f4f8fd;
+      --ink: #18334d;
+      --muted: #66798c;
+      --line: #dce5ef;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 16px/1.55 Arial, Helvetica, sans-serif;
+    }
+    a { text-decoration: none; color: inherit; }
+    .wrap { width: min(1140px, calc(100% - 40px)); margin: auto; }
+
+    /* HEADER E NAVIGAZIONE: qui puoi modificare nome/logo testuale e voci del menu. */
+    header {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      z-index: 3;
+      color: white;
+      border-bottom: 1px solid #ffffff44;
+    }
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font: 600 20px Georgia, serif;
+      letter-spacing: .14em;
+    }
+    .brand small {
+      display: block;
+      font: 10px Arial;
+      letter-spacing: .3em;
+    }
+    .links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .links a:last-child { border: 1px solid #ffffff9c; padding: 10px 15px; }
+
+    /* HERO: per cambiare la foto di sfondo sostituisci l'URL dentro background: url(...). */
+    .hero {
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      background:
+        linear-gradient(90deg, #081e33e8, #0c2845a8 50%, #0c284522),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1900&q=85') center/cover;
+    }
+    .hero-content { padding-top: 90px; max-width: 650px; }
+    .eyebrow, .kicker {
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-weight: bold;
+      color: var(--blue);
+    }
+    .hero .eyebrow { color: #c6ddff; }
+    .hero h1 {
+      font: clamp(48px, 7vw, 82px)/1.02 Georgia, serif;
+      font-weight: 400;
+      margin: 20px 0;
+    }
+    .hero p { max-width: 530px; color: #e3edf8; font-size: 17px; }
+
+    /* PULSANTI: colori, dimensioni e spaziatura sono gestiti da .btn e .btn.ghost. */
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 3px;
+      background: var(--blue);
+      color: white;
+      padding: 14px 21px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn:hover { background: #4f81d8; }
+    .btn.ghost { background: transparent; border: 1px solid white; }
+
+    /* SEZIONI E CONTENUTI GENERALI. */
+    .section { padding: 90px 0; }
+    .soft { background: var(--pale); }
+    .dark { background: var(--navy); color: white; }
+    .center { text-align: center; }
+    .section h2 {
+      font: clamp(34px, 4.5vw, 52px)/1.12 Georgia, serif;
+      color: var(--navy);
+      font-weight: 400;
+      margin: 12px 0 17px;
+    }
+    .dark h2 { color: white; }
+    .intro { max-width: 680px; color: var(--muted); }
+    .center .intro { margin: 0 auto; }
+
+    /* TRE CARTE INTRODUTTIVE. */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 42px;
+    }
+    .feature { padding: 27px; border: 1px solid var(--line); background: white; min-height: 190px; }
+    .feature b { font: 30px Georgia; color: var(--blue); }
+    .feature h3 { font: 24px Georgia; font-weight: 400; color: var(--navy); margin: 12px 0 7px; }
+    .feature p { font-size: 14px; color: var(--muted); }
+
+    /* FOTO DELLA SEZIONE "ABBINAMENTO": cambia l'URL nell'attributo background per sostituirla. */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .photo {
+      min-height: 420px;
+      background: url('https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=1100&q=85') center/cover;
+      position: relative;
+    }
+    .photo:after { content: ""; position: absolute; inset: 16px; border: 1px solid #ffffffaa; }
+    .note {
+      font: italic 20px Georgia;
+      border-left: 2px solid var(--blue);
+      padding-left: 18px;
+      color: var(--navy);
+      margin: 25px 0;
+    }
+
+    /* CONFIGURATORE INTERATTIVO E ANTEPRIMA DEL MENU. */
+    .builder { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 38px; }
+    .panel, .preview {
+      padding: 28px;
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    .panel h3 { font: 27px Georgia; font-weight: 400; color: var(--navy); margin: 0 0 20px; }
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #53697e;
+      margin-bottom: 8px;
+    }
+    .choices { display: flex; flex-wrap: wrap; gap: 7px; }
+    .choice {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 3px;
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .choice.active, .choice:hover { border-color: var(--blue); background: #edf4ff; }
+    select, input, textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: white;
+      color: var(--ink);
+      font: 14px Arial;
+    }
+    .preview {
+      background: linear-gradient(145deg, #eaf3ff, #fff 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .menu-paper {
+      background: white;
+      box-shadow: 0 12px 35px #19395718;
+      padding: 30px 25px;
+      max-width: 340px;
+      width: 100%;
+      margin: auto;
+      text-align: center;
+    }
+    /* LOGO NELL'ANTEPRIMA: attualmente è testo. Puoi sostituirlo con un'immagine/logo in HTML. */
+    .menu-logo { font: 16px Georgia; letter-spacing: .15em; color: var(--navy); }
+    .menu-sub { font-size: 9px; letter-spacing: .22em; color: var(--blue); margin: 5px 0 22px; }
+    .menu-paper h4 { font: 28px Georgia; font-weight: 400; color: var(--navy); margin: 0; }
+    .rule { width: 36px; height: 1px; background: var(--blue); margin: 14px auto; }
+    .menu-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #edf1f5;
+      font: 14px Georgia;
+      text-align: left;
+    }
+    .menu-line span:last-child { font: 10px Arial; color: #71869a; text-align: right; }
+    .preview small { display: block; text-align: center; color: #73869a; margin: 15px 0; }
+
+    /* SEZIONE IN TRE PASSAGGI. */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 40px; }
+    .step { border-top: 1px solid #789bc7; padding-top: 18px; }
+    .step b { font: 30px Georgia; color: #9fc3f3; }
+    .step h3 { font: 23px Georgia; font-weight: 400; }
+    .step p { font-size: 14px; color: #c6d6e5; }
+
+    /* MODULO CONTATTI: il modulo è dimostrativo e non invia dati a un server. */
+    .contact { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; }
+    .contact-copy p { color: var(--muted); }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .full { grid-column: 1 / -1; }
+    .note-small { font-size: 11px; color: var(--muted); }
+
+    /* PIE' DI PAGINA. */
+    footer { background: #0b2239; color: #d4e0ed; padding: 30px 0; }
+    .foot { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .foot small { color: #9eb1c5; }
+
+    /* ADATTAMENTO PER SMARTPHONE E TABLET. */
+    @media (max-width: 760px) {
+      .links { display: none; }
+      .hero { min-height: 630px; }
+      .section { padding: 68px 0; }
+      .features, .steps, .split, .builder, .contact { grid-template-columns: 1fr; }
+      .photo { min-height: 300px; }
+      form { grid-template-columns: 1fr; }
+      .full { grid-column: auto; }
+      .foot { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- INTESTAZIONE: il marchio è scritto come testo. Sostituisci questo blocco con <img> se hai il logo ufficiale. -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://www.sanbenedetto.it/en" target="_blank" rel="noopener noreferrer">
+  SAN BENEDETTO
+  <small>ATELIER</small>
+</a>
+      <nav class="links">
+        <a href="#pairing">L'arte dei rituali</a>
+        <a href="#builder">La scheda dell'acqua</a>
+        <a href="#approach">Il nostro approccio</a>
+        <a href="#contact">Contatta l'export</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: modifica titolo, testo, pulsanti e immagine di sfondo nella regola .hero del CSS. -->
+    <section class="hero">
+      <div class="wrap hero-content">
+        <div class="eyebrow">Un approccio consapevole all'ospitalità</div>
+        <h1>L'arte<br>dei rituali</h1>
+        <p>Un'esperienza raffinata per ogni tavola. Scopri come un servizio dell'acqua curato nei dettagli può valorizzare il menu, l'ambiente e l'identità del tuo ristorante.</p>
+        <div class="actions">
+          <a class="btn" href="#builder">Crea la scheda dell'acqua ↗</a>
+          <a class="btn ghost" href="#pairing">Scopri l'esperienza</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE INTRODUTTIVA: qui trovi le tre schede informative. -->
+    <section class="section">
+      <div class="wrap center">
+        <div class="kicker">San Benedetto Atelier</div>
+        <h2>Ogni dettaglio merita<br>il proprio posto a tavola.</h2>
+        <p class="intro">L'acqua è parte dell'esperienza gastronomica. Le sue caratteristiche, la temperatura di servizio e la presentazione contribuiscono a creare un rituale coerente con lo stile del ristorante.</p>
+        <div class="features">
+          <article class="feature">
+            <b>01</b>
+            <h3>Carattere dell'acqua</h3>
+            <p>Esplora le opzioni naturale e frizzante e valuta come inserirle nel menu e nello stile di servizio del tuo locale.</p>
+          </article>
+          <article class="feature">
+            <b>02</b>
+            <h3>Temperatura di servizio</h3>
+            <p>Considera il momento del servizio, l'esperienza degli ospiti e le preferenze che definiscono il tuo modo di fare ospitalità.</p>
+          </article>
+          <article class="feature">
+            <b>03</b>
+            <h3>Presentazione a tavola</h3>
+            <p>Scegli un formato che valorizzi la mise en place, dalla cena più intima agli eventi in hotel e ristorante.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE ABBINAMENTO: la fotografia è impostata nel CSS, nella classe .photo. -->
+    <section class="section soft" id="pairing">
+      <div class="wrap split">
+        <div class="photo" role="img" aria-label="Elegante tavola apparecchiata"></div>
+        <div>
+          <div class="kicker">L'arte dei rituali</div>
+          <h2>Un rituale dedicato all'acqua.<br>Una tavola più curata.</h2>
+          <p class="intro">Una scheda dedicata all'acqua offre agli ospiti un ulteriore modo per scoprire l'attenzione che caratterizza il servizio. Crea una selezione che rispecchi il menu, l'atmosfera e l'esperienza che desideri offrire.</p>
+          <p class="note">«L'ospitalità vive nei dettagli che gli ospiti ricordano.»</p>
+          <a class="btn" href="#builder">Esplora il configuratore ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIGURATORE: le scelte qui sotto aggiornano l'anteprima tramite JavaScript. -->
+    <section class="section dark" id="builder">
+      <div class="wrap">
+        <div class="kicker">Il tuo atelier digitale</div>
+        <h2>La scheda dell'acqua.</h2>
+        <p class="intro">Componi una prima selezione per il tuo ristorante o hotel. Scegli lo stile di servizio e i momenti del menu che meglio rappresentano la tua tavola.</p>
+
+        <div class="builder">
+
+            <!-- PULSANTE PRINCIPALE DEL CONFIGURATORE: id="generate" è collegato allo script in fondo. -->
+            <button class="btn" id="generate" type="button">La scheda dell'acqua ↗</button>
+          </div>
+
+          <div class="preview">
+            <div class="menu-paper" id="menu">
+              <!-- LOGO NELL'ANTEPRIMA: modifica il testo o inserisci qui un'immagine del logo. -->
+              <div class="menu-logo">SAN BENEDETTO</div>
+              <div class="menu-sub">ATELIER · SELEZIONE DELL'ACQUA</div>
+              <h4>La scheda dell'acqua</h4>
+              <div class="rule"></div>
+              <div class="menu-line"><span id="m-style">Acqua naturale</span><span id="m-format">Bottiglia singola</span></div>
+                          <div class="menu-line"><span id="m-style">Acqua frizzante</span><span id="m-format">Bottiglia singola</span></div>
+              <div class="menu-line"><span id="m-temp">Servizio fresco</span><span>Servizio</span></div>
+            
+              <p style="font: italic 13px Georgia; color: #72869a; margin: 22px 0 0">Una scelta consapevole per ogni tavola.</p>
+            </div>
+            <small>Anteprima della selezione · concept illustrativo</small>
+            <!-- PULSANTE DOWNLOAD: genera un file .txt riepilogativo, non un PDF. -->
+            <div style="text-align: center">
+              <button class="btn" id="download" type="button">Scarica l'anteprima del menu ↓</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPIEGAZIONE DEL PROCESSO IN TRE FASI. -->
+    <section class="section" id="approach">
+      <div class="wrap center">
+        <div class="kicker">Dall'ispirazione al servizio</div>
+        <h2>Progettato intorno alla tua ospitalità.</h2>
+        <p class="intro">Un percorso semplice: dalla prima idea a una selezione di acque da condividere con il tuo team e i tuoi ospiti.</p>
+        <div class="steps">
+          <div class="step">
+            <b>01</b>
+            <h3>Esplora</h3>
+            <p>Scopri tipologie di acqua, momenti di servizio e possibilità di presentazione per il tuo locale.</p>
+          </div>
+          <div class="step">
+            <b>02</b>
+            <h3>Componi</h3>
+            <p>Crea una prima selezione dell'acqua che rispecchi l'identità del ristorante e l'esperienza gastronomica.</p>
+          </div>
+          <div class="step">
+            <b>03</b>
+            <h3>Entra in contatto</h3>
+            <p>Condividi le tue esigenze con il team export San Benedetto per valutare i prossimi passi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATTI: i campi e il pulsante sono dimostrativi; non inviano realmente il modulo. -->
+    <section class="section soft" id="contact">
+      <div class="wrap contact">
+        <div class="contact-copy">
+          <div class="kicker">La conversazione inizia qui</div>
+          <h2>Porta San Benedetto<br>sulla tua tavola.</h2>
+          <p>Vuoi esplorare una selezione per il tuo ristorante, hotel o un'altra attività? Raccontaci qualcosa: il nostro team potrà ricontattarti.</p>
+          <p>
+            <strong>Richiedi campioni dei prodotti</strong><br>
+            <strong>Valuta una collaborazione nel settore hospitality</strong><br>
+            <strong>Entra in contatto con il team export</strong>
+          </p>
+        </div>
+
+        <div>
+          <form id="leadForm">
+            <div class="field">
+              <label for="name">Nome e cognome</label>
+              <input id="name" required placeholder="Il tuo nome">
+            </div>
+            <div class="field">
+              <label for="email">Email aziendale</label>
+              <input id="email" type="email" required placeholder="nome@azienda.com">
+            </div>
+            <div class="field">
+              <label for="company">Azienda / struttura</label>
+              <input id="company" required placeholder="Ristorante o hotel">
+            </div>
+            <div class="field">
+              <label for="role">Il tuo ruolo</label>
+              <select id="role">
+                <option>Chef</option>
+                <option>Direttore Food & Beverage</option>
+                <option>Responsabile ristorante</option>
+                <option>Direttore hotel</option>
+                <option>Buyer / Responsabile acquisti</option>
+                <option>Altro</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="country">Paese</label>
+              <input id="country" placeholder="Paese">
+            </div>
+            <div class="field full">
+              <label for="message">Come possiamo aiutarti?</label>
+              <textarea id="message" rows="4" placeholder="Raccontaci qualcosa della tua struttura e di ciò che stai cercando."></textarea>
+            </div>
+            <div class="full">
+              <!-- PULSANTE INVIO MODULO: per renderlo operativo serve collegare un servizio/backend. -->
+              <button class="btn" type="submit">Richiedi un contatto ↗</button>
+              <p class="note-small">NB Prototipo concept: questo modulo non è collegato a San Benedetto o a una casella email reale.</p>
+              <p id="formStatus" aria-live="polite" style="color: #245d9c; font-size: 13px"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE' DI PAGINA: modifica qui le diciture finali e le note sul concept. -->
+  <footer>
+    <div class="wrap foot">
+      <div class="brand">SAN BENEDETTO<small>ATELIER</small></div>
+      <small>Concept B2B Export</small>
+      <small>© San Benedetto Atelier · Concept by Marco De Gasperi</small>
+    </div>
+  </footer>
+
+  <script>
+    /* CONFIGURAZIONE INIZIALE: definisce le scelte preimpostate del configuratore. */
+    const s = {
+      style: 'Naturale',
+      format: 'Singolo',
+      moment: 'Aperitivo'
+    };
+
+    /* GESTIONE DEI PULSANTI DI SCELTA: aggiorna la scelta attiva quando l'utente clicca. */
+    document.querySelectorAll('.choices').forEach(group => {
+      group.addEventListener('click', event => {
+        const button = event.target.closest('.choice');
+        if (!button) return;
+
+        group.querySelectorAll('.choice').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        s[group.dataset.group] = button.textContent.trim();
+      });
+    });
+
+    /* AGGIORNA L'ANTEPRIMA: collega le scelte del configuratore al menu visualizzato. */
+    function preview() {
+      document.getElementById('m-style').textContent = 'Acqua ' + s.style.toLowerCase();
+      document.getElementById('m-format').textContent = s.format;
+      document.getElementById('m-temp').textContent = 'Servizio ' + document.getElementById('temperature').value.toLowerCase();
+      document.getElementById('m-moment').textContent = s.moment;
+    }
+
+    /* PULSANTE GENERA: aggiorna l'anteprima e porta il menu al centro dello schermo. */
+    document.getElementById('generate').onclick = () => {
+      preview();
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    /* CAMBIO TEMPERATURA: aggiorna subito la riga corrispondente nell'anteprima. */
+    document.getElementById('temperature').onchange = preview;
+
+    /* PULSANTE SCARICA: crea un semplice file di testo .txt con il riepilogo delle scelte. */
+    document.getElementById('download').onclick = () => {
+      preview();
+
+      const text = `SAN BENEDETTO ATELIER
+LA TUA SCHEDA DELL'ACQUA
+
+Acqua ${s.style.toLowerCase()}
+Formato: ${s.format}
+Temperatura: ${document.getElementById('temperature').value}
+Momento del menu: ${s.moment}
+
+Una scelta consapevole per ogni tavola.
+Anteprima concept illustrativa.`;
+
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+      link.href = url;
+      link.download = 'san-benedetto-menu-acqua.txt';
+      link.click();
+      URL.revokeObjectURL(url);
+    };
+
+    /* MODULO CONTATTI: mostra un messaggio dimostrativo; non spedisce né salva i dati inseriti. */
+    document.getElementById('leadForm').onsubmit = event => {
+      event.preventDefault();
+      document.getElementById('formStatus').textContent =
+        'Grazie! Questo prototipo non è collegato a una casella export: i dati non sono stati inviati.';
+    };
+
+    /* Imposta l'anteprima iniziale quando la pagina viene caricata. */
+    preview();
+  </script>
+</body>
+</html>
